@@ -56,4 +56,5 @@ jobs:
         run: psql "$DB_URL" -v ON_ERROR_STOP=1 --single-transaction -f supabase/seed.sql
 
       - name: Vérification
-        run: psql "$DB_URL" -tA -c "select 'courses en base : ' || count(*) from public.races"
+        run: |
+          psql "$DB_URL" -tA -c "select 'courses en base : ' || count(*) from public.races"
