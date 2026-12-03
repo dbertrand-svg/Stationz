@@ -37,6 +37,15 @@ function matchesCategory(raceCategories: string[], wanted: string): boolean {
  * - rayon : nécessite lat+lng ; sans radius_km, seule distance_km est calculée
  * - tri : date de début, puis distance, puis nom
  */
+/** Dernier jour possible de la course (fin de mois si seule la précision « mois » est connue). */
+function lastKnownDay(race: Race): string {
+  if (race.date_precision === 'month') {
+    const [y, m] = race.start_date.split('-').map(Number);
+    return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
+  }
+  return race.end_date ?? race.start_date;
+}
+
 export function filterRaces(races: readonly Race[], params: SearchParams = {}): Race[] {
   const q = params.q ? normalizeText(params.q) : '';
   const hasPoint = typeof params.lat === 'number' && typeof params.lng === 'number';
@@ -54,7 +63,7 @@ export function filterRaces(races: readonly Race[], params: SearchParams = {}): 
     if (params.region && !normalizeText(race.region ?? '').includes(normalizeText(params.region))) continue;
     if (params.city && !normalizeText(race.city).includes(normalizeText(params.city))) continue;
 
-    const end = race.end_date ?? race.start_date;
+    const end = lastKnownDay(race);
     if (params.date_from && end < params.date_from) continue;
     if (params.date_to && race.start_date > params.date_to) continue;
 

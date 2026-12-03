@@ -21,9 +21,15 @@ npm run android             # nécessite Android Studio / émulateur
 
 ### Données : Supabase ou démo
 - Avec `EXPO_PUBLIC_SUPABASE_URL` et `EXPO_PUBLIC_SUPABASE_ANON_KEY`, l'app appelle les RPC `search_races` et `get_race_by_slug`
-  (arguments nommés préfixés `p_` : `p_q`, `p_types`, `p_country_code`, `p_lat`, `p_lng`, `p_radius_km`, `p_date_from`… ; voir `toRpcArgs` dans `src/api/races.ts`).
-- Sans variables, `src/api/mockRaces.ts` fournit 12 courses fictives en 2027 et le même filtrage est appliqué en TypeScript (`src/lib/filterRaces.ts`, rayon haversine inclus).
+  (arguments nommés identiques à la signature SQL : `q`, `types`, `country_code`, `lat`, `lng`, `radius_km`, `date_from`… ; voir `toRpcArgs` dans `src/api/races.ts`).
+- Sans variables, `src/api/mockRaces.ts` fournit 13 courses fictives en 2027 (dont une à « date à confirmer ») et le même filtrage est appliqué en TypeScript (`src/lib/filterRaces.ts`, rayon haversine inclus).
 - Le contrat de données est copié depuis `../shared/race.ts` : `npm run sync:contract` après toute modification.
+
+## Back-office (`/admin`)
+Route cachée (hors onglets) pour saisir à la main les courses HYROX / DEKA. Nécessite Supabase (sinon : message « Configurez Supabase »).
+Connexion par lien magique (web) ou e-mail + mot de passe, puis vérification `is_admin()` : voir `../supabase/README.md` § 5 pour devenir admin.
+Liste (recherche, source, modifier/supprimer uniquement pour `source = 'manual'`) et formulaire complet avec validation ; `date_precision = 'month'` s'affiche « Mars 2027 (date à confirmer) ».
+Code : `src/app/admin/`, `src/api/admin*.ts`, `src/lib/adminForm.ts` (validation pure, testée).
 
 ## Qualité
 ```bash

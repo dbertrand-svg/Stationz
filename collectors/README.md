@@ -28,7 +28,7 @@ Variables d'environnement :
 | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | requises hors `--dry-run` (secrets GitHub, jamais en clair) |
 | `BOT_CONTACT` | URL/e-mail de contact dans le User-Agent `StationzBot/1.0 (+contact)` — **à renseigner** (variable GitHub `BOT_CONTACT`) |
 | `NOMINATIM_ENABLED=1` | active le repli de géocodage Nominatim (désactivé par défaut ; 1 req/s, cache) |
-| `INCLUDE_TENTATIVE_DATES=1` | garde les événements dont seul le mois est connu (date = 1er du mois — à éviter) |
+| `EXCLUDE_TENTATIVE_DATES=1` | écarte les événements « date à confirmer » (par défaut gardés avec `date_precision = 'month'`, date = 1er du mois) |
 | `MILES_LISTING_URLS` | URLs de liste Miles Republic séparées par des virgules |
 | `MILES_MAX_DETAIL` | nombre max de fiches détail lues (défaut 150) |
 
@@ -59,6 +59,6 @@ Règles produit appliquées : pas d'image copiée (`image_url = null`), pas de t
 ## Limites connues
 
 - Fixtures reconstruites (voir `SOURCES.md`) : valider contre le vrai HTML.
-- Événements « date à confirmer » ignorés par défaut (le contrat n'a pas de notion de précision de date).
+- Événements « date à confirmer + mois » gardés avec `date_precision = 'month'` (start_date = 1er du mois) ; `EXCLUDE_TENTATIVE_DATES=1` pour les écarter.
 - Communes inconnues : repli sur la préfecture du département (approximatif) ou abandon de l'événement ; compléter `geo-data.ts`.
 - La collecte tourne depuis GitHub Actions : à adapter si une source bloque les IP de datacenter (ne pas contourner).

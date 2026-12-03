@@ -12,7 +12,7 @@ import { TypeBadge } from '@/components/TypeBadge';
 import { AdSlot } from '@/features/AdSlot';
 import { FavoriteButton } from '@/features/FavoriteButton';
 import { useLocale } from '@/hooks/useLocale';
-import { descriptionFor, formatDateRange, formatPriceRange } from '@/lib/format';
+import { descriptionFor, formatPriceRange, formatRaceDate } from '@/lib/format';
 import { colors, radius, typeThemes } from '@/theme/theme';
 import type { Race } from '@/types/race';
 
@@ -60,6 +60,7 @@ export default function RaceDetailScreen() {
   const race = load.race;
   const th = typeThemes[race.race_type];
   const price = formatPriceRange(race, intlLocale);
+  const dateLabel = formatRaceDate(race, intlLocale, (date) => t('common.dateTbc', { date }));
   const description = descriptionFor(race, lang);
   const canRegister = !!race.registration_url;
   const openUrl = (url: string) => {
@@ -81,7 +82,7 @@ export default function RaceDetailScreen() {
             {race.name}
           </Text>
           <Text style={styles.heroSub}>
-            {formatDateRange(race.start_date, race.end_date, intlLocale)}
+            {dateLabel}
           </Text>
         </LinearGradient>
 
@@ -91,7 +92,7 @@ export default function RaceDetailScreen() {
             <FavoriteButton raceId={race.id} />
           </View>
 
-          <Info icon="calendar" label={t('detail.when')} value={formatDateRange(race.start_date, race.end_date, intlLocale)} />
+          <Info icon="calendar" label={t('detail.when')} value={dateLabel} />
           <Info
             icon="location"
             label={t('detail.where')}

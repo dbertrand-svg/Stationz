@@ -35,6 +35,7 @@ export function normalizeRow(row: Record<string, unknown>): Race {
     distance_km: num(row.distance_km),
     formats: r.formats ?? [],
     categories: r.categories ?? [],
+    date_precision: r.date_precision === 'month' ? 'month' : 'day',
     currency: r.currency ?? 'EUR',
     is_sponsored: Boolean(r.is_sponsored),
   };

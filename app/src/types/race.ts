@@ -15,6 +15,9 @@ export type RaceFormat = 'solo' | 'duo' | 'relay';
 
 export type RegistrationStatus = 'open' | 'soon' | 'closed' | 'sold_out' | 'unknown';
 
+/** 'month' : seul le mois est connu (« date à confirmer ») ; start_date vaut alors le 1er du mois. */
+export type DatePrecision = 'day' | 'month';
+
 export interface Race {
   id: string;
   slug: string;
@@ -22,6 +25,7 @@ export interface Race {
   race_type: RaceType;
   organizer: string | null;
   start_date: string; // ISO date YYYY-MM-DD
+  date_precision: DatePrecision; // défaut 'day'
   end_date: string | null;
   venue: string | null;
   city: string;
@@ -47,8 +51,11 @@ export interface Race {
 }
 
 // Ligne produite par un collecteur, avant upsert.
-export interface RaceInput extends Omit<Race, 'id' | 'slug' | 'updated_at' | 'distance_km' | 'is_sponsored'> {
+// `date_precision` est optionnel en entrée (défaut 'day').
+export interface RaceInput
+  extends Omit<Race, 'id' | 'slug' | 'updated_at' | 'distance_km' | 'is_sponsored' | 'date_precision'> {
   source_id: string;
+  date_precision?: DatePrecision;
 }
 
 export interface SearchParams {

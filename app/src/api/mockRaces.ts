@@ -11,6 +11,7 @@ interface Seed {
   organizer: string;
   start_date: string;
   end_date?: string;
+  date_precision?: 'day' | 'month';
   venue: string;
   city: string;
   region: string | null;
@@ -73,6 +74,27 @@ const seeds: Seed[] = [
     registration_status: 'open',
     fr: 'Simulation complète en box, ambiance conviviale, chronométrage officieux.',
     en: 'Full simulation in a local box, friendly vibe, unofficial timing.',
+  },
+  {
+    slug: 'nantes-tbc-2027',
+    name: 'Nantes Fitness Racing (date à confirmer)',
+    race_type: 'atlas',
+    organizer: 'Démo Events',
+    start_date: '2027-03-01',
+    date_precision: 'month',
+    venue: 'Parc des expositions',
+    city: 'Nantes',
+    region: 'Pays de la Loire',
+    country_code: 'FR',
+    lat: 47.2184,
+    lng: -1.5536,
+    formats: ['solo', 'duo'],
+    categories: ['open'],
+    price_min: null,
+    price_max: null,
+    registration_status: 'unknown',
+    fr: 'Événement dont seul le mois est connu pour le moment.',
+    en: 'Event for which only the month is known so far.',
   },
   {
     slug: 'toulouse-deka-2027',
@@ -287,6 +309,7 @@ export const MOCK_RACES: Race[] = seeds.map((s, i) => ({
   race_type: s.race_type,
   organizer: s.organizer,
   start_date: s.start_date,
+  date_precision: s.date_precision ?? 'day',
   end_date: s.end_date ?? null,
   venue: s.venue,
   city: s.city,

@@ -17,6 +17,15 @@ export interface RunResult {
   perCollector: Record<string, { ok: boolean; count: number; error?: string }>;
 }
 
+/** Dernier jour connu de la course (fin de mois si seule la précision « mois » est connue). */
+function lastDay(r: RaceInput): string {
+  if (r.date_precision === 'month') {
+    const [y, m] = r.start_date.split('-').map(Number);
+    return new Date(Date.UTC(y!, m!, 0)).toISOString().slice(0, 10);
+  }
+  return r.end_date ?? r.start_date;
+}
+
 /** Exécute tous les collecteurs ; l'échec d'un collecteur n'arrête pas les autres. */
 export async function runCollectors(opts: RunOptions): Promise<RunResult> {
   const log = opts.log ?? ((m: string) => console.error(m));
@@ -30,7 +39,7 @@ export async function runCollectors(opts: RunOptions): Promise<RunResult> {
       const valid = validateRaces(raw, (r, issues) =>
         log(`[${c.name}] course invalide ignorée (${(r as { name?: string })?.name ?? '?'}) : ${issues}`),
       );
-      const upcoming = opts.includePast ? valid : valid.filter((r) => (r.end_date ?? r.start_date) >= today);
+      const upcoming = opts.includePast ? valid : valid.filter((r) => lastDay(r) >= today);
       perCollector[c.name] = { ok: true, count: upcoming.length };
       all.push(...upcoming);
       log(`[${c.name}] ${upcoming.length} course(s) (${raw.length} brutes)`);

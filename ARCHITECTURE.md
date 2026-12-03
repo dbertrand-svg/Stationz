@@ -33,8 +33,9 @@ stationz/
 ```
 
 ## Modèle de données (simplifié)
-- `races` : id, slug, name, race_type (hyrox | hyrox_sim | deka | atlas | turf_games | spartan_fit | other_fitness_race), organizer, start_date, end_date, venue, city, region, country_code, location (geography Point), formats[] (solo|duo|relay), categories[], price_min, price_max, currency, registration_url, registration_status (open|soon|closed|sold_out), image_url, source, source_url, source_id, is_sponsored, last_seen_at, created_at, updated_at
+- `races` : id, slug, name, race_type (hyrox | hyrox_sim | deka | atlas | turf_games | spartan_fit | other_fitness_race), organizer, start_date, date_precision (day | month), end_date, venue, city, region, country_code, location (geography Point), formats[] (solo|duo|relay), categories[], price_min, price_max, currency, registration_url, registration_status (open|soon|closed|sold_out), image_url, source, source_url, source_id, is_sponsored, last_seen_at, created_at, updated_at
 - `race_translations` : race_id, locale, description
+- `admins` (user_id) + `is_admin()` : back-office `/admin` de saisie manuelle (`source = 'manual'`) pour HYROX / DEKA (collecte interdite par leurs CGU)
 - `profiles`, `favorites`, `alerts` (préparés pour V2)
 - Index : GIST sur location, (start_date), (race_type), unique (source, source_id)
 - Fonction RPC `search_races(...)` : filtres + rayon (ST_DWithin) + pagination

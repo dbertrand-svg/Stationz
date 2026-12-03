@@ -30,8 +30,8 @@ export const LISTING_URLS = (process.env.MILES_LISTING_URLS?.split(',').map((s) 
 
 export interface ParseOptions {
   now?: Date;
-  /** Conserver les événements dont seul le mois est connu (date = 1er du mois). Faux par défaut. */
-  includeTentative?: boolean;
+  /** Écarter les événements dont seul le mois est connu (« date à confirmer »). Faux par défaut : ils sont gardés avec date_precision 'month'. */
+  excludeTentative?: boolean;
   log?: (msg: string) => void;
 }
 
@@ -82,7 +82,7 @@ function cardToCandidate(card: Card, opts: ParseOptions): RaceCandidate | null {
     log(`date illisible, ignoré : ${name} (${dateSeg || 'aucune'})`);
     return null;
   }
-  if (date.precision === 'month' && !opts.includeTentative) {
+  if (date.precision === 'month' && opts.excludeTentative) {
     log(`date non confirmée (${dateSeg}), ignoré : ${name}`);
     return null;
   }
@@ -94,6 +94,7 @@ function cardToCandidate(card: Card, opts: ParseOptions): RaceCandidate | null {
     race_type: classifyRaceType(name, { official: false }),
     organizer: null,
     start_date: date.start,
+    date_precision: date.precision,
     end_date: date.end,
     venue: null,
     city: locSeg,
@@ -130,6 +131,7 @@ function jsonLdCandidates(html: string, opts: ParseOptions): RaceCandidate[] {
       race_type: classifyRaceType(ev.name),
       organizer: null,
       start_date: start.start,
+      date_precision: start.precision,
       end_date: end && end.start > start.start ? end.start : null,
       venue: ev.venue ?? null,
       city: ev.city,
@@ -160,7 +162,7 @@ export function extractCandidates(raw: string, opts: ParseOptions = {}): RaceCan
     .filter((c): c is RaceCandidate => c !== null);
 }
 
-/** PURE : page de liste (ou fiche) HTML -> courses. Les événements sans date précise sont écartés. */
+/** PURE : page de liste (ou fiche) HTML -> courses. Les événements « date à confirmer + mois » sont gardés (date_precision 'month', 1er du mois). */
 export function parse(raw: string, opts: ParseOptions = {}): RaceInput[] {
   return candidatesToInputs(extractCandidates(raw, opts), opts.log);
 }
@@ -206,7 +208,7 @@ export const collector: Collector = {
     const byId = new Map<string, RaceCandidate>();
     for (const url of LISTING_URLS) {
       const html = await http.getText(url);
-      for (const c of extractCandidates(html, { log, includeTentative: process.env.INCLUDE_TENTATIVE_DATES === '1' })) {
+      for (const c of extractCandidates(html, { log, excludeTentative: process.env.EXCLUDE_TENTATIVE_DATES === '1' })) {
         byId.set(c.source_id, c);
       }
     }

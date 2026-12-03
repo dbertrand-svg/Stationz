@@ -24,6 +24,25 @@ export function formatDateRange(start: string, end: string | null, locale: strin
   return `${s} – ${fmt.format(parseISODate(end))}`;
 }
 
+/** « Mars 2027 » / « March 2027 » (première lettre en capitale). */
+export function formatMonthYear(iso: string, locale: string): string {
+  const s = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(parseISODate(iso));
+  return s.charAt(0).toLocaleUpperCase(locale) + s.slice(1);
+}
+
+/**
+ * Date affichée d'une course : plage de jours, ou « Mars 2027 (date à confirmer) » si seul le mois est connu.
+ * `tbc` reçoit le mois formaté et renvoie le texte localisé (clé i18n `common.dateTbc`).
+ */
+export function formatRaceDate(
+  race: Pick<Race, 'start_date' | 'end_date' | 'date_precision'>,
+  locale: string,
+  tbc: (month: string) => string,
+): string {
+  if (race.date_precision === 'month') return tbc(formatMonthYear(race.start_date, locale));
+  return formatDateRange(race.start_date, race.end_date, locale);
+}
+
 export function formatShortDate(iso: string, locale: string): { day: string; month: string } {
   const d = parseISODate(iso);
   return {

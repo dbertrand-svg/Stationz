@@ -8,6 +8,7 @@
     "apply": "Appliquer",
     "reset": "Réinitialiser",
     "km": "{{count}} km",
+    "dateTbc": "{{date}} (date à confirmer)",
     "demoData": "Mode démo : données fictives (Supabase non configuré)"
   },
   "nav": {
@@ -49,7 +50,10 @@
     "doubles": "Doubles",
     "doubles_mixed": "Doubles mixtes",
     "doubles_men": "Doubles hommes",
-    "doubles_women": "Doubles femmes"
+    "doubles_women": "Doubles femmes",
+    "mixed_relay": "Relais mixte",
+    "youth": "Jeunes",
+    "adaptive": "Adapté"
   },
   "status": {
     "open": "Inscriptions ouvertes",
@@ -147,5 +151,111 @@
     "languageFr": "Français",
     "languageEn": "English",
     "version": "Version {{version}}"
+  },
+  "admin": {
+    "title": "Back-office",
+    "signOut": "Se déconnecter",
+    "cancel": "Annuler",
+    "unconfigured": {
+      "title": "Configurez Supabase",
+      "body": "Le back-office nécessite Supabase. Définissez EXPO_PUBLIC_SUPABASE_URL et EXPO_PUBLIC_SUPABASE_ANON_KEY (fichier .env ou variables de l'hébergeur), puis relancez l'application."
+    },
+    "login": {
+      "title": "Connexion administrateur",
+      "intro": "Accès réservé au propriétaire. Connectez-vous par lien magique ou par e-mail et mot de passe.",
+      "email": "Adresse e-mail",
+      "password": "Mot de passe",
+      "passwordHint": "Laissez vide pour utiliser le lien magique.",
+      "signIn": "Se connecter",
+      "magicLink": "Recevoir un lien magique",
+      "magicSent": "Lien envoyé : ouvrez-le depuis ce navigateur pour vous connecter.",
+      "magicNativeNote": "Sur mobile, préférez e-mail + mot de passe (le lien magique s'ouvre dans le navigateur)."
+    },
+    "forbidden": {
+      "title": "Accès refusé",
+      "body": "Le compte {{email}} n'est pas administrateur. Ajoutez-le à la table admins (voir supabase/README.md)."
+    },
+    "error": {
+      "title": "Erreur"
+    },
+    "list": {
+      "new": "Nouvelle course",
+      "search": "Rechercher (nom, ville, organisateur, source)",
+      "includePast": "Inclure les courses passées",
+      "empty": "Aucune course.",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "confirmDelete": "Supprimer cette course ?",
+      "yesDelete": "Oui, supprimer",
+      "readOnly": "Lecture seule (collecte automatique)"
+    },
+    "edit": {
+      "title": "Modifier la course",
+      "titleNew": "Nouvelle course",
+      "notFound": "Course introuvable.",
+      "readOnly": "Cette course provient d'un collecteur : elle est en lecture seule."
+    },
+    "form": {
+      "general": "Général",
+      "name": "Nom",
+      "type": "Type de course",
+      "organizer": "Organisateur",
+      "dates": "Dates",
+      "precision": "Précision de la date",
+      "precisionDay": "Jour précis",
+      "precisionMonth": "Mois seulement (date à confirmer)",
+      "startDate": "Début (AAAA-MM-JJ)",
+      "endDate": "Fin (AAAA-MM-JJ, facultatif)",
+      "month": "Mois (AAAA-MM)",
+      "monthHint": "La course sera affichée « Mars 2027 (date à confirmer) ».",
+      "place": "Lieu",
+      "venue": "Site / salle",
+      "city": "Ville",
+      "region": "Région",
+      "country": "Pays (code ISO)",
+      "lat": "Latitude",
+      "lng": "Longitude",
+      "findCoords": "Chercher les coordonnées sur OpenStreetMap",
+      "coordsHint": "Clic droit sur la carte OpenStreetMap > « Afficher l'adresse » donne latitude et longitude. Aucune table de villes n'est embarquée dans l'application.",
+      "formatsCategories": "Formats et catégories",
+      "formats": "Formats",
+      "categories": "Catégories",
+      "pricing": "Tarifs",
+      "priceMin": "Prix min",
+      "priceMax": "Prix max",
+      "currency": "Devise",
+      "registration": "Inscription",
+      "registrationUrl": "Lien d'inscription",
+      "registrationStatus": "Statut des inscriptions",
+      "sourceUrl": "Page officielle",
+      "sourceUrlHint": "Lien vers la page de l'événement chez l'organisateur.",
+      "imageUrl": "Image (URL)",
+      "imageUrlHint": "Uniquement une image libre de droits, jamais copiée du site de l'organisateur.",
+      "descriptions": "Descriptions",
+      "descriptionFr": "Description (français)",
+      "descriptionEn": "Description (anglais)",
+      "sponsored": "Course sponsorisée",
+      "save": "Enregistrer",
+      "fixErrors_one": "{{count}} erreur à corriger.",
+      "fixErrors_other": "{{count}} erreurs à corriger."
+    },
+    "errors": {
+      "nameRequired": "Le nom est obligatoire (2 caractères minimum).",
+      "nameTooLong": "Le nom est trop long ({{max}} caractères maximum).",
+      "dateInvalid": "Date invalide. Format attendu : AAAA-MM-JJ.",
+      "monthInvalid": "Mois invalide. Format attendu : AAAA-MM.",
+      "endBeforeStart": "La date de fin précède la date de début.",
+      "cityRequired": "La ville est obligatoire.",
+      "countryInvalid": "Code pays à 2 lettres (ex. FR).",
+      "latRequired": "La latitude est obligatoire.",
+      "latInvalid": "Latitude invalide (entre -90 et 90).",
+      "lngRequired": "La longitude est obligatoire.",
+      "lngInvalid": "Longitude invalide (entre -180 et 180).",
+      "priceInvalid": "Prix invalide (nombre positif).",
+      "priceOrder": "Le prix max doit être supérieur ou égal au prix min.",
+      "currencyInvalid": "Code devise à 3 lettres (ex. EUR).",
+      "urlInvalid": "URL invalide (http:// ou https://)."
+    },
+    "backToApp": "Retour à l'application"
   }
 }

@@ -1,5 +1,6 @@
 // Contrat de données : source de vérité = ../../shared/race.ts
 export type {
+  DatePrecision,
   Race,
   RaceFormat,
   RaceInput,

@@ -5,7 +5,7 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from '@/hooks/useLocale';
-import { formatDateRange, formatPriceRange, formatShortDate } from '@/lib/format';
+import { formatPriceRange, formatRaceDate, formatShortDate } from '@/lib/format';
 import { colors, radius, typeThemes } from '@/theme/theme';
 import type { Race } from '@/types/race';
 import { SponsoredBadge, StatusBadge } from './StatusBadge';
@@ -17,18 +17,21 @@ export function RaceCard({ race }: { race: Race }) {
   const th = typeThemes[race.race_type];
   const { day, month } = formatShortDate(race.start_date, intlLocale);
   const price = formatPriceRange(race, intlLocale);
+  const tbc = (date: string) => t('common.dateTbc', { date });
+  const dateLabel = formatRaceDate(race, intlLocale, tbc);
+  const monthOnly = race.date_precision === 'month';
 
   return (
     <Link href={{ pathname: '/race/[slug]', params: { slug: race.slug } }} asChild>
       <Pressable
         accessibilityRole="link"
-        accessibilityLabel={`${race.name}, ${formatDateRange(race.start_date, race.end_date, intlLocale)}, ${race.city}`}
+        accessibilityLabel={`${race.name}, ${dateLabel}, ${race.city}`}
         style={({ pressed }) => [styles.card, pressed && { transform: [{ scale: 0.99 }] }]}
       >
         <LinearGradient colors={[...th.gradient]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.header}>
           <Ionicons name={th.icon} size={96} color="rgba(255,255,255,0.22)" style={styles.bgIcon} />
           <View style={styles.dateBox}>
-            <Text style={styles.day}>{day}</Text>
+            <Text style={styles.day}>{monthOnly ? '?' : day}</Text>
             <Text style={styles.month}>{month}</Text>
           </View>
           <View style={styles.headerRight}>
@@ -40,6 +43,14 @@ export function RaceCard({ race }: { race: Race }) {
           <Text style={styles.name} numberOfLines={2}>
             {race.name}
           </Text>
+          {monthOnly ? (
+            <View style={styles.row}>
+              <Ionicons name="calendar" size={15} color={colors.textMuted} />
+              <Text style={styles.meta} numberOfLines={1}>
+                {dateLabel}
+              </Text>
+            </View>
+          ) : null}
           <View style={styles.row}>
             <Ionicons name="location" size={15} color={colors.textMuted} />
             <Text style={styles.meta} numberOfLines={1}>

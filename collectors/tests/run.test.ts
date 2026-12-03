@@ -64,3 +64,17 @@ describe('upsertRaces', () => {
     await expect(upsertRaces([base], { url: 'https://x', key: 'k' }, fetchImpl)).rejects.toThrow(/401/);
   });
 });
+
+describe('filtre des courses passées (précision mois)', () => {
+  it('garde une course « mois courant » jusqu\'à la fin du mois', async () => {
+    const c: Collector = {
+      name: 'm', parse: () => [],
+      collect: async () => [
+        { ...base, source_id: 'm1', start_date: '2026-12-01', date_precision: 'month' },
+        { ...base, source_id: 'm2', name: 'Autre', start_date: '2026-11-01', date_precision: 'month' },
+      ],
+    };
+    const { races } = await runCollectors({ collectors: [c], now, log: () => {} });
+    expect(races.map((r) => r.source_id)).toEqual(['m1']);
+  });
+});

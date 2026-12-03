@@ -10,13 +10,17 @@ const now = new Date('2026-12-03T12:00:00Z');
 
 describe('milesrepublic.parse', () => {
   const logs: string[] = [];
-  const races = miles.parse(fx('milesrepublic-listing.html'), { now, log: (m) => logs.push(m) });
+  const allRaces = miles.parse(fx('milesrepublic-listing.html'), { now, log: (m) => logs.push(m) });
+  const races = allRaces;
 
-  it('ne garde que les événements à date précise', () => {
-    expect(races.map((r) => r.source_id)).toEqual(['15417', '17663', '17124']);
-    expect(logs.filter((l) => l.includes('non confirmée'))).toHaveLength(7);
+  it('garde aussi les événements « date à confirmer » avec date_precision month', () => {
+    expect(races).toHaveLength(10);
+    expect(races.filter((r) => r.date_precision === 'day').map((r) => r.source_id)).toEqual(['15417', '17663', '17124']);
+    expect(races.filter((r) => r.date_precision === 'month')).toHaveLength(7);
+    expect(logs.filter((l) => l.includes('non confirmée'))).toHaveLength(0);
   });
   it('mappe les champs', () => {
+    const races = allRaces.filter((r) => r.date_precision === 'day');
     expect(races[0]).toMatchObject({
       name: 'CHALLENGE HYROX SVS', race_type: 'hyrox_sim', start_date: '2027-01-23', end_date: '2027-01-24',
       city: 'Le Cannet-des-Maures', region: "Provence-Alpes-Côte d'Azur", country_code: 'FR',
@@ -29,10 +33,16 @@ describe('milesrepublic.parse', () => {
   it('produit des RaceInput valides', () => {
     for (const r of races) expect(RaceInputSchema.safeParse(r).success).toBe(true);
   });
-  it('includeTentative garde les dates au mois (1er du mois)', () => {
-    const all = miles.parse(fx('milesrepublic-listing.html'), { now, includeTentative: true });
-    expect(all).toHaveLength(10);
-    expect(all.find((r) => r.source_id === '15373')).toMatchObject({ start_date: '2027-02-01', city: 'Villemur-sur-Tarn' });
+  it('excludeTentative écarte les dates au mois', () => {
+    const only = miles.parse(fx('milesrepublic-listing.html'), { now, excludeTentative: true, log: (m) => logs.push(m) });
+    expect(only.map((r) => r.source_id)).toEqual(['15417', '17663', '17124']);
+    expect(logs.filter((l) => l.includes('non confirmée'))).toHaveLength(7);
+  });
+  it('dates au mois : 1er du mois, date_precision month', () => {
+    const all = races;
+    expect(all.find((r) => r.source_id === '15373')).toMatchObject({
+      start_date: '2027-02-01', date_precision: 'month', end_date: null, city: 'Villemur-sur-Tarn',
+    });
     expect(all.find((r) => r.source_id === '15253')).toMatchObject({ price_min: null }); // « Non indiqué »
   });
   it('JSON-LD prioritaire quand présent', () => {

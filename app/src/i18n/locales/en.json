@@ -8,6 +8,7 @@
     "apply": "Apply",
     "reset": "Reset",
     "km": "{{count}} km",
+    "dateTbc": "{{date}} (date TBC)",
     "demoData": "Demo mode: fictitious data (Supabase not configured)"
   },
   "nav": {
@@ -49,7 +50,10 @@
     "doubles": "Doubles",
     "doubles_mixed": "Mixed doubles",
     "doubles_men": "Men's doubles",
-    "doubles_women": "Women's doubles"
+    "doubles_women": "Women's doubles",
+    "mixed_relay": "Mixed relay",
+    "youth": "Youth",
+    "adaptive": "Adaptive"
   },
   "status": {
     "open": "Registration open",
@@ -147,5 +151,111 @@
     "languageFr": "Français",
     "languageEn": "English",
     "version": "Version {{version}}"
+  },
+  "admin": {
+    "title": "Back-office",
+    "signOut": "Sign out",
+    "cancel": "Cancel",
+    "unconfigured": {
+      "title": "Configure Supabase",
+      "body": "The back-office needs Supabase. Set EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY (.env file or hosting variables), then restart the app."
+    },
+    "login": {
+      "title": "Admin sign-in",
+      "intro": "Owner access only. Sign in with a magic link or with email and password.",
+      "email": "Email address",
+      "password": "Password",
+      "passwordHint": "Leave empty to use the magic link.",
+      "signIn": "Sign in",
+      "magicLink": "Email me a magic link",
+      "magicSent": "Link sent: open it in this browser to sign in.",
+      "magicNativeNote": "On mobile, prefer email + password (the magic link opens in the browser)."
+    },
+    "forbidden": {
+      "title": "Access denied",
+      "body": "The account {{email}} is not an administrator. Add it to the admins table (see supabase/README.md)."
+    },
+    "error": {
+      "title": "Error"
+    },
+    "list": {
+      "new": "New race",
+      "search": "Search (name, city, organizer, source)",
+      "includePast": "Include past races",
+      "empty": "No races.",
+      "edit": "Edit",
+      "delete": "Delete",
+      "confirmDelete": "Delete this race?",
+      "yesDelete": "Yes, delete",
+      "readOnly": "Read-only (automatic collection)"
+    },
+    "edit": {
+      "title": "Edit race",
+      "titleNew": "New race",
+      "notFound": "Race not found.",
+      "readOnly": "This race comes from a collector: it is read-only."
+    },
+    "form": {
+      "general": "General",
+      "name": "Name",
+      "type": "Race type",
+      "organizer": "Organizer",
+      "dates": "Dates",
+      "precision": "Date precision",
+      "precisionDay": "Exact day",
+      "precisionMonth": "Month only (date TBC)",
+      "startDate": "Start (YYYY-MM-DD)",
+      "endDate": "End (YYYY-MM-DD, optional)",
+      "month": "Month (YYYY-MM)",
+      "monthHint": "The race will be shown as \"March 2027 (date TBC)\".",
+      "place": "Location",
+      "venue": "Venue",
+      "city": "City",
+      "region": "Region",
+      "country": "Country (ISO code)",
+      "lat": "Latitude",
+      "lng": "Longitude",
+      "findCoords": "Find coordinates on OpenStreetMap",
+      "coordsHint": "Right-click the OpenStreetMap map > \"Show address\" gives latitude and longitude. The app does not embed a city table.",
+      "formatsCategories": "Formats and categories",
+      "formats": "Formats",
+      "categories": "Categories",
+      "pricing": "Pricing",
+      "priceMin": "Min price",
+      "priceMax": "Max price",
+      "currency": "Currency",
+      "registration": "Registration",
+      "registrationUrl": "Registration link",
+      "registrationStatus": "Registration status",
+      "sourceUrl": "Official page",
+      "sourceUrlHint": "Link to the event page on the organizer's website.",
+      "imageUrl": "Image (URL)",
+      "imageUrlHint": "Only a royalty-free image, never copied from the organizer's website.",
+      "descriptions": "Descriptions",
+      "descriptionFr": "Description (French)",
+      "descriptionEn": "Description (English)",
+      "sponsored": "Sponsored race",
+      "save": "Save",
+      "fixErrors_one": "{{count}} error to fix.",
+      "fixErrors_other": "{{count}} errors to fix."
+    },
+    "errors": {
+      "nameRequired": "Name is required (2 characters minimum).",
+      "nameTooLong": "Name is too long (max {{max}} characters).",
+      "dateInvalid": "Invalid date. Expected format: YYYY-MM-DD.",
+      "monthInvalid": "Invalid month. Expected format: YYYY-MM.",
+      "endBeforeStart": "The end date is before the start date.",
+      "cityRequired": "City is required.",
+      "countryInvalid": "2-letter country code (e.g. FR).",
+      "latRequired": "Latitude is required.",
+      "latInvalid": "Invalid latitude (between -90 and 90).",
+      "lngRequired": "Longitude is required.",
+      "lngInvalid": "Invalid longitude (between -180 and 180).",
+      "priceInvalid": "Invalid price (positive number).",
+      "priceOrder": "Max price must be greater than or equal to min price.",
+      "currencyInvalid": "3-letter currency code (e.g. EUR).",
+      "urlInvalid": "Invalid URL (http:// or https://)."
+    },
+    "backToApp": "Back to the app"
   }
 }

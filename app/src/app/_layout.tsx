@@ -40,6 +40,7 @@ export default function RootLayout() {
           }}
         >
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="admin" options={{ headerShown: false }} />
           <Stack.Screen name="race/[slug]" options={{ title: '' }} />
           <Stack.Screen name="filters" options={{ title: t('filters.title'), presentation: 'modal' }} />
         </Stack>

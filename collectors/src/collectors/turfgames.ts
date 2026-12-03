@@ -80,6 +80,7 @@ export function extractCandidates(raw: string, opts: ParseOptions = {}): RaceCan
       race_type: 'turf_games',
       organizer: 'Turf Games',
       start_date: date.start,
+      date_precision: date.precision,
       end_date: date.end,
       venue: null,
       city,

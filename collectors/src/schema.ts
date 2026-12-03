@@ -12,6 +12,7 @@ export const RaceInputSchema = z
     race_type: z.enum(['hyrox', 'hyrox_sim', 'deka', 'atlas', 'turf_games', 'spartan_fit', 'other_fitness_race']),
     organizer: nullableStr,
     start_date: isoDate,
+    date_precision: z.enum(['day', 'month']).default('day'),
     end_date: isoDate.nullable(),
     venue: nullableStr,
     city: z.string().min(1),
@@ -34,6 +35,10 @@ export const RaceInputSchema = z
   })
   .strict()
   .refine((r) => r.end_date === null || r.end_date >= r.start_date, { message: 'end_date < start_date', path: ['end_date'] })
+  .refine((r) => r.date_precision === 'day' || (r.start_date.endsWith('-01') && r.end_date === null), {
+    message: 'precision month : start_date = 1er du mois, sans end_date',
+    path: ['date_precision'],
+  })
   .refine((r) => r.price_min === null || r.price_max === null || r.price_min <= r.price_max, {
     message: 'price_min > price_max',
     path: ['price_min'],
